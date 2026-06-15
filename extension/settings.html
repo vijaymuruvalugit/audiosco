@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Audiosco Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f0f13;
+      color: #e8e8f0;
+      padding: 32px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #a78bfa;
+      margin-bottom: 24px;
+    }
+
+    .section {
+      background: #1a1a24;
+      border: 1px solid #2a2a3e;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+      margin-bottom: 16px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 12px;
+      background: #0f0f13;
+      border: 1px solid #2a2a3e;
+      border-radius: 8px;
+      color: #e8e8f0;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #a78bfa;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 12px;
+      background: #7c3aed;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .save-btn:hover { background: #6d28d9; }
+
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      color: #34d399;
+      min-height: 20px;
+    }
+
+    .status.error { color: #f87171; }
+  </style>
+</head>
+<body>
+  <h1>◉ Audiosco Settings</h1>
+
+  <div class="section">
+    <div class="section-title">LLM Provider</div>
+
+    <div class="field">
+      <label>Provider</label>
+      <select id="llmProvider">
+        <option value="ollama">Ollama (local)</option>
+        <option value="openai">OpenAI</option>
+      </select>
+    </div>
+
+    <div class="field" id="ollamaUrlField">
+      <label>Ollama URL</label>
+      <input type="text" id="ollamaUrl" placeholder="http://localhost:11434" />
+    </div>
+
+    <div class="field">
+      <label>Model</label>
+      <input type="text" id="llmModel" placeholder="gemma4:latest" />
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">OpenAI (optional)</div>
+
+    <div class="field">
+      <label>API Key</label>
+      <input type="password" id="openaiKey" placeholder="sk-…" />
+    </div>
+
+    <div class="field">
+      <label>OpenAI Model</label>
+      <input type="text" id="openaiModel" placeholder="gpt-4o-mini" />
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Text-to-Speech</div>
+
+    <div class="field">
+      <label>TTS Provider</label>
+      <select id="ttsProvider">
+        <option value="edge-tts">Edge TTS (free)</option>
+        <option value="openai">OpenAI TTS</option>
+        <option value="kokoro">Kokoro (local)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Voice (optional)</label>
+      <input type="text" id="ttsVoice" placeholder="Leave blank for default" />
+    </div>
+
+    <div class="field" id="kokoroUrlField" style="display:none">
+      <label>Kokoro URL</label>
+      <input type="text" id="kokoroUrl" placeholder="http://localhost:8880" />
+    </div>
+  </div>
+
+  <button class="save-btn" id="saveBtn">Save Settings</button>
+  <div class="status" id="status"></div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

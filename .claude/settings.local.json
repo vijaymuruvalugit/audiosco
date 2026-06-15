@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -)",
+      "Bash(python3 -m py_compile main.py models.py config.py modes.py llm/ollama.py llm/openai_llm.py tts/openai_tts.py tts/kokoro.py tts/edge.py)",
+      "Bash(python3 -c \"import json; json.load\\(open\\('/Users/vj/Ezycooks/audiosco/extension/manifest.json'\\)\\); print\\('manifest.json OK'\\)\")"
+    ]
+  }
+}
